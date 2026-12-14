@@ -1,0 +1,5 @@
+Meu diário de estudos
+
+Dia 01:
+Aprendi a criar um repositório Git.
+Aprendi a fazer commit e push.
