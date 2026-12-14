@@ -1,9 +1,20 @@
 
 console.log("DEV QUEST iniciado!");
 
-// EXPERIÊNCIA DO JOGADOR
-let xp = 0;
-let missoesConcluidas = 0;
+// CARREGAR PROGRESSO SALVO
+let progressoSalvo = JSON.parse(
+    localStorage.getItem("devQuest")
+);
+
+let xp = progressoSalvo ? progressoSalvo.xp : 0;
+
+let missoesConcluidas = progressoSalvo
+    ? progressoSalvo.missoesConcluidas
+    : 0;
+
+let missoesSalvas = progressoSalvo
+    ? progressoSalvo.missoesSalvas
+    : [];
 
 // ELEMENTOS DO HTML
 const botoes = document.querySelectorAll(".complete-btn");
@@ -34,8 +45,28 @@ function atualizarTela() {
     nextLevel.textContent = `Próximo nível: ${nivel * xpPorNivel} XP`;
 }
 
-// CONCLUIR MISSÕES
-botoes.forEach((botao) => {
+// SALVAR PROGRESSO
+function salvarProgresso() {
+
+    const progresso = {
+        xp: xp,
+        missoesConcluidas: missoesConcluidas,
+        missoesSalvas: missoesSalvas
+    };
+
+    localStorage.setItem(
+        "devQuest",
+        JSON.stringify(progresso)
+    );
+}
+
+// RESTAURAR MISSÕES CONCLUÍDAS
+botoes.forEach((botao, indice) => {
+
+    if (missoesSalvas.includes(indice)) {
+        botao.disabled = true;
+        botao.textContent = "MISSÃO CONCLUÍDA!";
+    }
 
     botao.addEventListener("click", () => {
 
@@ -48,12 +79,18 @@ botoes.forEach((botao) => {
         xp += xpGanho;
         missoesConcluidas++;
 
+        missoesSalvas.push(indice);
+
         botao.disabled = true;
         botao.textContent = "MISSÃO CONCLUÍDA!";
 
         atualizarTela();
+        salvarProgresso();
 
         console.log(`Você ganhou ${xpGanho} XP!`);
     });
 
 });
+
+// CARREGAR DADOS NA TELA
+atualizarTela();
