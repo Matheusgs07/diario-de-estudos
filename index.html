@@ -1,20 +1,156 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Meu Diário de Estudos</title>
+    <title>DEV QUEST - Diário de um Programador</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <h1>Meu Diário de Estudos</h1>
+    <main class="game-container">
 
-    <p>Estou aprendendo Git, GitHub, HTML, CSS e JavaScript!</p>
+        <!-- CABEÇALHO -->
+        <header class="game-header">
+            <div>
+                <span class="game-label">PLAYER 01</span>
+                <h1>DEV QUEST</h1>
+                <p>SUA JORNADA DE PROGRAMADOR</p>
+            </div>
 
-    <script src="script.js"></script>
+            <div class="player-icon">
+                &lt;/&gt;
+            </div>
+        </header>
+
+        <!-- PERFIL DO JOGADOR -->
+        <section class="player-card">
+
+            <div class="section-title">
+                <h2>STATUS DO JOGADOR</h2>
+                <span>ONLINE</span>
+            </div>
+
+            <div class="player-info">
+
+                <div class="avatar">
+                    DEV
+                </div>
+
+                <div class="player-details">
+                    <h3>Programador em Formação</h3>
+                    <p>Classe: Full Stack Developer</p>
+                    <p id="player-level">Nível 1</p>
+                </div>
+
+            </div>
+
+            <!-- EXPERIÊNCIA -->
+            <div class="xp-section">
+
+                <div class="xp-info">
+                    <span>EXPERIÊNCIA (XP)</span>
+                    <span id="xp-text">0 / 1000 XP</span>
+                </div>
+
+                <div class="xp-bar">
+                    <div class="xp-progress" id="xp-progress"></div>
+                </div>
+
+                <p id="next-level">Próximo nível: 1000 XP</p>
+
+            </div>
+
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <span>XP TOTAL</span>
+                <strong id="total-xp">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>MISSÕES</span>
+                <strong id="completed-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>CONQUISTAS</span>
+                <strong id="achievement-count">0</strong>
+            </div>
+
+        </section>
+
+        <!-- MISSÕES -->
+        <section class="missions-section">
+
+            <div class="section-title">
+                <h2>MISSÕES DISPONÍVEIS</h2>
+                <span>QUEST LOG</span>
+            </div>
+
+            <div class="missions-list" id="missions-list">
+
+                <article class="mission-card">
+                    <div>
+                        <h3>Aprender HTML</h3>
+                        <p>Conhecer a estrutura de uma página.</p>
+                    </div>
+
+                    <button class="complete-btn"
+                        data-xp="100"
+                        type="button">
+                        CONCLUIR +100 XP
+                    </button>
+                </article>
+
+                <article class="mission-card">
+                    <div>
+                        <h3>Dominar CSS</h3>
+                        <p>Aprender a estilizar páginas.</p>
+                    </div>
+
+                    <button class="complete-btn"
+                        data-xp="150"
+                        type="button">
+                        CONCLUIR +150 XP
+                    </button>
+                </article>
+
+                <article class="mission-card">
+                    <div>
+                        <h3>Aprender JavaScript</h3>
+                        <p>Adicionar interatividade aos projetos.</p>
+                    </div>
+
+                    <button class="complete-btn"
+                        data-xp="200"
+                        type="button">
+                        CONCLUIR +200 XP
+                    </button>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- RODAPÉ -->
+        <footer>
+            <p>DEV QUEST © 2026</p>
+            <p>CONTINUE EVOLUINDO, PLAYER!</p>
+        </footer>
+
+    </main>
+
 </body>
 </html>
+
