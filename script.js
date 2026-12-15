@@ -24,7 +24,12 @@ const xpText = document.querySelector("#xp-text");
 const xpProgress = document.querySelector("#xp-progress");
 const totalXp = document.querySelector("#total-xp");
 const completedCount = document.querySelector("#completed-count");
+const achievementCount = document.querySelector("#achievement-count");
 const nextLevel = document.querySelector("#next-level");
+
+const conquistas = document.querySelectorAll(".achievement-card");
+
+
 
 // ATUALIZAR A TELA
 function atualizarTela() {
@@ -43,6 +48,56 @@ function atualizarTela() {
     completedCount.textContent = missoesConcluidas;
 
     nextLevel.textContent = `Próximo nível: ${nivel * xpPorNivel} XP`;
+
+    atualizarConquistas();
+}
+
+// BOTÃO REINICIAR JORNADA
+const resetButton = document.querySelector("#reset-game");
+
+resetButton.addEventListener("click", () => {
+
+    const confirmar = confirm(
+        "Tem certeza que deseja reiniciar sua jornada? Todo o progresso será perdido!"
+    );
+
+    if (confirmar) {
+        localStorage.removeItem("devQuest");
+        location.reload();
+    }
+
+});
+
+// ATUALIZAR CONQUISTAS
+function atualizarConquistas() {
+
+    let totalDesbloqueadas = 0;
+
+    conquistas.forEach((conquista) => {
+
+        const missoesNecessarias = Number(
+            conquista.dataset.requiredMissions
+        );
+
+        const status = conquista.querySelector(
+            ".achievement-status"
+        );
+
+        if (missoesConcluidas >= missoesNecessarias) {
+
+            conquista.classList.add("unlocked");
+            status.textContent = "DESBLOQUEADA";
+
+            totalDesbloqueadas++;
+
+        } else {
+
+            conquista.classList.remove("unlocked");
+            status.textContent = "BLOQUEADA";
+        }
+    });
+
+    achievementCount.textContent = totalDesbloqueadas;
 }
 
 // SALVAR PROGRESSO
@@ -60,10 +115,11 @@ function salvarProgresso() {
     );
 }
 
-// RESTAURAR MISSÕES CONCLUÍDAS
+// RESTAURAR MISSÕES E DETECTAR CLIQUES
 botoes.forEach((botao, indice) => {
 
     if (missoesSalvas.includes(indice)) {
+
         botao.disabled = true;
         botao.textContent = "MISSÃO CONCLUÍDA!";
     }

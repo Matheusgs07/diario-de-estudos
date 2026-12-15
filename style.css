@@ -364,3 +364,105 @@ footer {
         text-align: center;
     }
 }
+
+/* SISTEMA DE CONQUISTAS */
+
+.achievements-section {
+    margin-top: 30px;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.achievement-card {
+    padding: 20px 12px;
+    text-align: center;
+    background: rgba(8, 11, 24, 0.85);
+    border: 2px solid #44465c;
+    border-radius: 8px;
+    opacity: 0.55;
+    transition: 0.3s ease;
+}
+
+.achievement-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+    filter: grayscale(1);
+}
+
+.achievement-card h3 {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+.achievement-card p {
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.achievement-status {
+    font-size: 11px;
+    color: #888;
+}
+
+/* CONQUISTA DESBLOQUEADA */
+
+.achievement-card.unlocked {
+    opacity: 1;
+    border-color: #00ffaa;
+    box-shadow: 0 0 15px rgba(0, 255, 170, 0.25);
+}
+
+.achievement-card.unlocked .achievement-icon {
+    filter: grayscale(0);
+    filter: drop-shadow(0 0 10px rgba(0, 255, 170, 0.6));
+}
+
+.achievement-card.unlocked h3 {
+    color: #00ffaa;
+}
+
+.achievement-card.unlocked p {
+    color: white;
+}
+
+.achievement-card.unlocked .achievement-status {
+    color: #00ffaa;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* BOTÃO REINICIAR JORNADA */
+
+.reset-btn {
+    margin-top: 20px;
+    padding: 14px 20px;
+    background: #30152a;
+    color: #ff6b8a;
+    border: 2px solid #ff6b8a;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: #ff6b8a;
+    color: #080b18;
+    box-shadow: 0 0 15px rgba(255, 107, 138, 0.5);
+}
+
+.reset-btn:active {
+    transform: scale(0.96);
+}
